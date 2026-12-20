@@ -1,6 +1,6 @@
 # Urban Heatwave Wildlife Stress Radar (Greater Sydney)
 
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages%20(deploy%20pending)-amber)](https://<YOUR_GITHUB_USERNAME>.github.io/sydney-wildlife-heat-radar/)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-emerald)](https://jeihaan.github.io/sydney-wildlife-heat-radar/)
 
 > **Experimental open-data prototype** — not official emergency dispatch, BoM warnings, or WIRES advice. Risk weights are uncalibrated baseline heuristics designed to be calibrated against historical wildlife rescue call volumes.
 
