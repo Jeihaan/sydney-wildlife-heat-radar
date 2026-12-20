@@ -1,0 +1,75 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #0b1118;
+    color: #e6edf3;
+  }
+}
+
+/* Custom MapLibre popup styling matching dark-slate emergency ops aesthetic */
+.maplibregl-popup-content {
+  background: rgba(13, 21, 30, 0.94) !important;
+  backdrop-filter: blur(8px);
+  color: #e6edf3 !important;
+  border: 1px solid #2a3d52 !important;
+  border-radius: 0.625rem !important;
+  padding: 10px 12px !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45) !important;
+}
+
+.maplibregl-popup-tip {
+  border-top-color: rgba(13, 21, 30, 0.94) !important;
+  border-bottom-color: rgba(13, 21, 30, 0.94) !important;
+}
+
+.maplibregl-ctrl-group {
+  background: rgba(17, 26, 36, 0.92) !important;
+  border: 1px solid #223244 !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35) !important;
+}
+
+.maplibregl-ctrl-group button + button {
+  border-top: 1px solid #223244 !important;
+}
+
+.maplibregl-ctrl-icon {
+  filter: invert(0.88) hue-rotate(180deg);
+}
+
+.maplibregl-ctrl-attrib {
+  background: rgba(11, 17, 24, 0.78) !important;
+  color: #8ea0b5 !important;
+  font-size: 10px !important;
+}
+
+.maplibregl-ctrl-attrib a {
+  color: #9cb2c9 !important;
+}
+
+/* Subtle dark scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #27384b;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #364d66;
+}

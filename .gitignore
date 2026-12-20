@@ -1,0 +1,19 @@
+# Python
+pipeline/.venv/
+pipeline/__pycache__/
+pipeline/cache/
+pipeline/.cache/
+*.pyc
+
+# Large local geospatial downloads
+*.gpkg
+*.zip
+
+# Node / Vite
+web/node_modules/
+web/dist/
+web/.vite/
+
+# macOS / editors
+.DS_Store
+*.log
