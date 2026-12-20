@@ -45,6 +45,7 @@ export const SydneyMap: React.FC<SydneyMapProps> = ({
   const hoveredCodeRef = useRef<string | null>(null);
   const onSelectRef = useRef(onSelectLga);
   const [mapReady, setMapReady] = useState(false);
+  const [mapError, setMapError] = useState<string | null>(null);
   const [basemap, setBasemap] = useState<"dark" | "light">("dark");
 
   onSelectRef.current = onSelectLga;
@@ -154,19 +155,29 @@ export const SydneyMap: React.FC<SydneyMapProps> = ({
     }
   };
 
-  // Initialise MapLibre instance once
+  // Initialise MapLibre instance once (gracefully handle browsers without WebGL)
   useEffect(() => {
     if (!containerRef.current || mapRef.current) return;
 
-    const map = new maplibregl.Map({
-      container: containerRef.current,
-      style: DARK_MATTER_STYLE,
-      center: SYDNEY_CENTER,
-      zoom: SYDNEY_ZOOM,
-      minZoom: 7.5,
-      maxZoom: 13.5,
-      attributionControl: { compact: true },
-    });
+    let map: MapLibreMap;
+    try {
+      map = new maplibregl.Map({
+        container: containerRef.current,
+        style: DARK_MATTER_STYLE,
+        center: SYDNEY_CENTER,
+        zoom: SYDNEY_ZOOM,
+        minZoom: 7.5,
+        maxZoom: 13.5,
+        attributionControl: { compact: true },
+      });
+    } catch (err) {
+      setMapError(
+        err instanceof Error
+          ? err.message
+          : "WebGL could not be initialized in this browser."
+      );
+      return;
+    }
 
     map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "bottom-left");
 
@@ -303,6 +314,23 @@ export const SydneyMap: React.FC<SydneyMapProps> = ({
   return (
     <div className="relative h-full w-full overflow-hidden bg-[#0c131c]">
       <div ref={containerRef} className="h-full w-full" />
+
+      {mapError && (
+        <div className="absolute inset-0 z-20 flex flex-col items-center justify-center bg-ops-bg/95 px-6 text-center">
+          <p className="text-sm font-semibold text-amber-200">
+            Interactive 3D/WebGL map unavailable in this browser
+          </p>
+          <p className="mt-1.5 max-w-md text-xs text-ops-muted">
+            Enable hardware acceleration / WebGL in your browser settings (or
+            open this link in Chrome, Safari, or Firefox directly) to view the
+            MapLibre choropleth. All triage controls, the Priority Watchlist,
+            72h charts, and the Heatwave Simulator remain fully usable.
+          </p>
+          <p className="mt-2 max-w-md truncate font-mono text-[10px] text-slate-500">
+            {mapError}
+          </p>
+        </div>
+      )}
 
       {/* Top-right compact basemap toggle (shifts left when drawer open) */}
       <div
