@@ -1,16 +1,16 @@
 {
   "app_name": "Urban Heatwave Wildlife Stress Radar (Greater Sydney)",
-  "generated_at_utc": "2026-12-21T13:45:22+00:00",
+  "generated_at_utc": "2026-12-21T23:54:01+00:00",
   "forecast_start_local": "2026-12-22T00:00",
   "forecast_end_local": "2026-12-24T23:00",
   "forecast_hours": 72,
   "lga_count": 35,
-  "total_matched_sightings": 107685,
+  "total_matched_sightings": 107710,
   "tier_counts_live_72h": {
     "Critical": 0,
-    "High": 13,
-    "Elevated": 19,
-    "Low": 3
+    "High": 11,
+    "Elevated": 22,
+    "Low": 2
   },
   "canopy_source_title": "Greater Sydney Region Tree Canopy 2024/25",
   "canopy_source_url": "https://datasets.seed.nsw.gov.au/dataset/greater-sydney-region-tree-canopy-202425",
@@ -71,33 +71,33 @@
         "ringtail_possum": {
           "scientific_name": "Pseudocheirus peregrinus",
           "common_name": "Common Ringtail Possum",
-          "total_records_in_bbox": 42167,
-          "sampled_records": 42167,
-          "matched_to_lgas": 42125,
+          "total_records_in_bbox": 42173,
+          "sampled_records": 42173,
+          "matched_to_lgas": 42131,
           "note": "Complete ALA LGA facet (cl10923, 2020\u2013present). Zero raw coordinates transferred. Unmatched edge labels: 2."
         },
         "brushtail_possum": {
           "scientific_name": "Trichosurus vulpecula",
           "common_name": "Common Brushtail Possum",
-          "total_records_in_bbox": 35121,
-          "sampled_records": 35121,
-          "matched_to_lgas": 35073,
+          "total_records_in_bbox": 35127,
+          "sampled_records": 35127,
+          "matched_to_lgas": 35079,
           "note": "Complete ALA LGA facet (cl10923, 2020\u2013present). Zero raw coordinates transferred. Unmatched edge labels: 2."
         },
         "koala": {
           "scientific_name": "Phascolarctos cinereus",
           "common_name": "Koala",
-          "total_records_in_bbox": 23008,
-          "sampled_records": 23008,
-          "matched_to_lgas": 23007,
+          "total_records_in_bbox": 23010,
+          "sampled_records": 23010,
+          "matched_to_lgas": 23009,
           "note": "Complete ALA LGA facet (cl10923, 2020\u2013present). Zero raw coordinates transferred. Unmatched edge labels: 1."
         },
         "flying_fox": {
           "scientific_name": "Pteropus poliocephalus",
           "common_name": "Grey-headed Flying-fox",
-          "total_records_in_bbox": 7502,
-          "sampled_records": 7502,
-          "matched_to_lgas": 7480,
+          "total_records_in_bbox": 7513,
+          "sampled_records": 7513,
+          "matched_to_lgas": 7491,
           "note": "Complete ALA LGA facet (cl10923, 2020\u2013present). Zero raw coordinates transferred. Unmatched edge labels: 2."
         }
       },
@@ -143,5 +143,5 @@
     "sensitive_species_rule": "All wildlife occurrences (including threatened Koala and Grey-headed Flying-fox records) are spatially joined to ABS LGA polygons inside the Python pipeline. Raw point coordinates are discarded immediately and never written to public web assets.",
     "benchmark_acknowledgement": "Western Sydney University's Flying-Fox Heat Stress Forecaster (heatstress.flyingfoxes.info) is the specialist benchmark for flying-fox camps. This prototype explores extending heat-stress triage to broader urban wildlife and tree-canopy microclimates."
   },
-  "pipeline_runtime_s": 6.95
+  "pipeline_runtime_s": 14.06
 }
