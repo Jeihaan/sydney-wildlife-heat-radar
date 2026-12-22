@@ -1,15 +1,15 @@
 {
   "app_name": "Urban Heatwave Wildlife Stress Radar (Greater Sydney)",
-  "generated_at_utc": "2026-12-21T23:54:01+00:00",
+  "generated_at_utc": "2026-12-22T04:44:49+00:00",
   "forecast_start_local": "2026-12-22T00:00",
   "forecast_end_local": "2026-12-24T23:00",
   "forecast_hours": 72,
   "lga_count": 35,
   "total_matched_sightings": 107710,
   "tier_counts_live_72h": {
-    "Critical": 0,
-    "High": 11,
-    "Elevated": 22,
+    "Critical": 1,
+    "High": 12,
+    "Elevated": 20,
     "Low": 2
   },
   "canopy_source_title": "Greater Sydney Region Tree Canopy 2024/25",
@@ -143,5 +143,5 @@
     "sensitive_species_rule": "All wildlife occurrences (including threatened Koala and Grey-headed Flying-fox records) are spatially joined to ABS LGA polygons inside the Python pipeline. Raw point coordinates are discarded immediately and never written to public web assets.",
     "benchmark_acknowledgement": "Western Sydney University's Flying-Fox Heat Stress Forecaster (heatstress.flyingfoxes.info) is the specialist benchmark for flying-fox camps. This prototype explores extending heat-stress triage to broader urban wildlife and tree-canopy microclimates."
   },
-  "pipeline_runtime_s": 14.06
+  "pipeline_runtime_s": 6.49
 }
